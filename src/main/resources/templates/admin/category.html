@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/admin_layout :: dynamic(~{::main})}">
+<body>
+    <main class="container mt-3">
+        <div class="card shadow">
+            <div class="card-header bg-dark text-white text-uppercase">Quản lý loại hàng</div>
+            <div class="card-body">
+                <form th:object="${item}" method="post">
+                    <div class="mb-3">
+                        <label>Mã loại:</label>
+                        <input th:field="*{id}" class="form-control" placeholder="Nhập mã loại...">
+                    </div>
+                    <div class="mb-3">
+                        <label>Tên loại:</label>
+                        <input th:field="*{name}" class="form-control" placeholder="Nhập tên loại...">
+                    </div>
+                    <button th:formaction="@{/admin/category/create}" class="btn btn-success">Create</button>
+                    <button th:formaction="@{/admin/category/update}" class="btn btn-primary">Update</button>
+                    <a th:href="@{/admin/category/delete/{id}(id=*{id})}" class="btn btn-danger">Delete</a>
+                </form>
+            </div>
+        </div>
+        <table class="table table-bordered mt-3 shadow-sm">
+            <thead class="bg-light">
+                <tr><th>Mã loại</th><th>Tên loại</th><th>Thao tác</th></tr>
+            </thead>
+            <tbody>
+                <tr th:each="c : ${items}">
+                    <td>[[${c.id}]]</td><td>[[${c.name}]]</td>
+                    <td><a th:href="@{/admin/category/edit/{id}(id=${c.id})}" class="btn btn-warning btn-sm">Edit</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/admin_layout :: dynamic(~{::main})}">
+<body>
+    <main class="container">
+        <div class="card mt-3 shadow">
+            <div class="card-header bg-warning text-dark text-center">
+                <h3 class="fw-bold">TOP 10 KHÁCH HÀNG VIP</h3>
+            </div>
+            <div class="card-body">
+                <table class="table table-striped table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Tên Đăng Nhập</th>
+                            <th>Tổng Tiền Mua</th>
+                            <th>Mua Lần Đầu</th>
+                            <th>Mua Gần Nhất</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="v : ${vips}">
+                            <td class="fw-bold">[[${v[0]}]]</td>
+                            <td class="text-success fw-bold">[[${#numbers.formatDecimal(v[1], 0, 'COMMA', 0, 'POINT')}]] VNĐ</td>
+                            <td th:text="${#dates.format(v[2], 'dd/MM/yyyy')}"></td>
+                            <td th:text="${#dates.format(v[3], 'dd/MM/yyyy')}"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

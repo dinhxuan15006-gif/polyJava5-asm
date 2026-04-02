@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: dynamic(~{::main})}">
+<body>
+    <main>
+        <div class="alert alert-info">Kết quả tìm thấy: <b th:text="${items.size()}">0</b> sản phẩm</div>
+        <div class="row">
+             <div th:each="p : ${items}" class="col-sm-3 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <img th:src="@{|/assets/images/${p.image}|}" class="card-img-top" style="height: 150px; object-fit: contain;">
+                    <div class="card-body">
+                        <small class="text-muted" th:text="${p.category.name}"></small>
+                        <h6 class="card-title" th:text="${p.name}"></h6>
+                        <p class="text-danger fw-bold">[[${p.price}]] $</p>
+                        <a th:href="@{|/cart/add/${p.id}|}" class="btn btn-sm btn-success w-100">Mua ngay</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

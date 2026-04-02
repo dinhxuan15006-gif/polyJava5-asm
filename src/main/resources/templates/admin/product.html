@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/admin_layout :: dynamic(~{::main})}">
+<body>
+    <main class="container">
+        <h2 class="alert alert-primary mt-3">QUẢN LÝ SẢN PHẨM</h2>
+        <form th:action="@{/admin/product/index}" th:object="${item}" method="post" enctype="multipart/form-data">
+            <div class="row card pb-3 shadow-sm">
+                <div class="card-body row">
+                    <div class="col-sm-4 text-center">
+                        <img th:src="${item.image != null ? '/assets/images/' + item.image : '/assets/images/no-image.png'}" style="width: 100%; border: 1px solid #ddd;">
+                        <input type="file" name="imageFile" class="form-control mt-2">
+                    </div>
+                    <div class="col-sm-8">
+                        <div class="row mt-2">
+                            <div class="col-6">
+                                <label>Tên sản phẩm:</label>
+                                <input th:field="*{name}" class="form-control">
+                            </div>
+                            <div class="col-6">
+                                <label>Giá:</label>
+                                <input th:field="*{price}" class="form-control" type="number">
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-6">
+                                <label>Loại hàng:</label>
+                                <select th:field="*{category.id}" class="form-control">
+                                    <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}"></option>
+                                </select>
+                            </div>
+                            <div class="col-6">
+                                <label>Ngày tạo:</label>
+                                <input th:field="*{createDate}" class="form-control" type="date">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer text-center">
+                    <button th:formaction="@{/admin/product/create}" class="btn btn-success">Thêm mới</button>
+                    <button th:formaction="@{/admin/product/update}" class="btn btn-primary">Cập nhật</button>
+                    <a th:href="@{/admin/product/delete/{id}(id=*{id})}" class="btn btn-danger">Xóa</a>
+                    <a th:href="@{/admin/product/index}" class="btn btn-secondary">Làm mới</a>
+                </div>
+            </div>
+        </form>
+
+        <table class="table table-hover mt-4 border shadow-sm">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th><th>Tên</th><th>Giá</th><th>Ngày tạo</th><th>Loại</th><th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="p : ${items}">
+                    <td>[[${p.id}]]</td><td>[[${p.name}]]</td><td>[[${p.price}]]</td>
+                    <td>[[${#dates.format(p.createDate, 'dd-MM-yyyy')}]]</td>
+                    <td>[[${p.category.name}]]</td>
+                    <td><a th:href="@{/admin/product/edit/{id}(id=${p.id})}" class="btn btn-sm btn-info">Sửa</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/admin_layout :: dynamic(~{::main})}">
+<body>
+    <main class="container mt-3">
+        <h3 class="text-secondary border-bottom pb-2">QUẢN LÝ NGƯỜI DÙNG</h3>
+        <form th:object="${item}" method="post">
+            <div class="row">
+                <div class="col-md-6 mb-2">
+                    <label>Username:</label>
+                    <input th:field="*{username}" class="form-control">
+                </div>
+                <div class="col-md-6 mb-2">
+                    <label>Họ và tên:</label>
+                    <input th:field="*{fullname}" class="form-control">
+                </div>
+                <div class="col-md-6 mb-2">
+                    <label>Email:</label>
+                    <input th:field="*{email}" class="form-control" type="email">
+                </div>
+                <div class="col-md-6 mb-2 mt-4">
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" th:field="*{admin}" th:value="true"> Admin
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" th:field="*{admin}" th:value="false"> User
+                    </div>
+                </div>
+            </div>
+            <div th:if="${message != null}" class="alert alert-primary" role="alert">
+    <i class="bi bi-info-circle"></i> <span th:text="${message}"></span>
+</div>
+            <button th:formaction="@{/admin/account/create}" class="btn btn-success px-4">Thêm</button>
+            <button th:formaction="@{/admin/account/update}" class="btn btn-primary px-4">Lưu</button>
+        </form>
+        <hr>
+        <table class="table table-sm table-striped mt-3">
+            <thead><tr><th>User</th><th>Fullname</th><th>Email</th><th>Role</th><th></th></tr></thead>
+            <tbody>
+                <tr th:each="a : ${items}">
+                    <td>[[${a.username}]]</td><td>[[${a.fullname}]]</td><td>[[${a.email}]]</td>
+                    <td th:text="${a.admin ? 'Admin' : 'User'}"></td>
+                    <td><a th:href="@{/admin/account/edit/{username}(username=${a.username})}" class="btn btn-outline-dark btn-sm">Sửa</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>

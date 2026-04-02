@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/admin_layout :: dynamic(~{::main})}">
+<body>
+    <main class="container">
+        <div class="card mt-3 shadow">
+            <div class="card-header bg-primary text-white text-center">
+                <h3>THỐNG KÊ DOANH THU THEO LOẠI</h3>
+            </div>
+            <div class="card-body">
+                <table class="table table-hover table-bordered text-center">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Loại Hàng</th>
+                            <th>Tổng Doanh Thu</th>
+                            <th>Số Lượng</th>
+                            <th>Giá Cao Nhất</th>
+                            <th>Giá Thấp Nhất</th>
+                            <th>Giá Trung Bình</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="r : ${data}">
+                            <td class="fw-bold" th:text="${r.group}"></td>
+                            <td class="text-danger" th:text="${#numbers.formatDecimal(r.sum, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'"></td>
+                            <td th:text="${r.count}"></td>
+                            <td th:text="${#numbers.formatDecimal(r.max, 0, 'COMMA', 0, 'POINT')}"></td>
+                            <td th:text="${#numbers.formatDecimal(r.min, 0, 'COMMA', 0, 'POINT')}"></td>
+                            <td th:text="${#numbers.formatDecimal(r.avg, 0, 'COMMA', 0, 'POINT')}"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

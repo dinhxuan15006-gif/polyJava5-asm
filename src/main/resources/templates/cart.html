@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: dynamic(~{::main})}">
+<body>
+    <main>
+        <h2 class="text-center mb-4">GIỎ HÀNG CỦA BẠN</h2>
+        <table class="table table-hover align-middle border shadow-sm">
+            <thead class="table-light">
+                <tr>
+                    <th>Ảnh</th><th>Tên sản phẩm</th><th>Đơn giá</th><th>Số lượng</th><th>Tổng</th><th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="item : ${session.cart.items}">
+                    <td><img th:src="@{|/assets/images/${item.image}|}" width="50"></td>
+                    <td th:text="${item.name}"></td>
+                    <td th:text="${#numbers.formatDecimal(item.price, 0, 'COMMA', 0, 'POINT')}"></td>
+                    <td>
+                        <form th:action="@{|/cart/update/${item.id}|}" method="post" class="d-flex" style="width: 100px;">
+                            <input name="qty" type="number" th:value="${item.price}" class="form-control form-control-sm me-1">
+                            <button class="btn btn-sm btn-outline-secondary">Ok</button>
+                        </form>
+                    </td>
+                    <td class="fw-bold">[[${#numbers.formatDecimal(item.price, 0, 'COMMA', 0, 'POINT')}]]</td>
+                    <td>
+                        <a th:href="@{|/cart/remove/${item.id}|}" class="btn btn-sm btn-danger"><i class="bi bi-trash"></i></a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="text-end">
+            <h4 class="text-danger">Tổng tiền: <span th:text="${#numbers.formatDecimal(session.cart.amount, 0, 'COMMA', 0, 'POINT')}"></span> VNĐ</h4>
+            <a th:href="@{/cart/clear}" class="btn btn-outline-danger">Xóa sạch giỏ hàng</a>
+            <a th:href="@{/order/checkout}" class="btn btn-primary px-5 py-2 fw-bold">THANH TOÁN</a>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: dynamic(~{::main})}">
+<body>
+    <main class="row">
+        <h3 class="border-bottom pb-2 mb-4">SẢN PHẨM MỚI NHẤT</h3>
+        <div th:each="p : ${items}" class="col-sm-4 mb-4">
+            <div class="card h-100 shadow-sm border-0">
+                <img th:src="@{|/assets/images/${p.image}|}" class="card-img-top p-2" style="height: 200px; object-fit: contain;">
+                <div class="card-body text-center">
+                    <h5 class="card-title text-primary" th:text="${p.name}">Tên SP</h5>
+                    <p class="card-text fw-bold text-danger">[[${#numbers.formatDecimal(p.price, 0, 'COMMA', 0, 'POINT')}]] VNĐ</p>
+                    <a th:href="@{|/cart/add/${p.id}|}" class="btn btn-outline-primary rounded-pill">
+                        <i class="bi bi-cart-plus"></i> Thêm vào giỏ
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
